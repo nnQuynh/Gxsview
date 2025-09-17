@@ -1,0 +1,124 @@
+std::vector<std::vector<std::shared_ptr<geom::Plane>>> geom::Quadric::boundingPlanes()
+{
+    using Vec3 = math::Vector<3>;
+//    mDebug() << "###################   surface ===" << name_ << "のBoundingPlanes計算開始";
+//    mDebug() << "inputString===" << this->toInputString();
+    // 主要部(principal)及び二次形式(quadratic form)行列
+    math::Matrix<3> qfPrincipal = principalMatrix();
+    math::Matrix<4> qfMatrix = quadraticFormMatrix();
+    const int rankPrincipal = qfPrincipal.rank(), rankMatrix = qfMatrix.rank();
+
+    std::vector<double> evalues;//, evalues2;
+    std::vector<math::Vector<3>> evectors;
+//    std::vector<math::Vector<4>> evectors2;
+    qfPrincipal.symEigenVV(&evalues, &evectors, true, true);
+//    qfMatrix.symEigenVV(&evalues2, &evectors2, true, true);
+
+//    // Diagnosis.
+//    mDebug() << "主要部行列 ===" << qfPrincipal;
+//    mDebug() << "主要部rank ===" << rankPrincipal;
+//    mDebug() << "主要部固有値 ===" << evalues;
+//    mDebug() << "主要部固有ベクトル1" <<  evectors.at(0);
+//    mDebug() << "主要部固有ベクトル2" <<  evectors.at(1);
+//    mDebug() << "主要部固有ベクトル3" <<  evectors.at(2);
+//    mDebug() << "";
+//    mDebug() << "二次形式行列 =" << qfMatrix;
+//    mDebug() << "二次形式rank ===" << rankMatrix;
+//    mDebug() << "二次形式固有値===" << evalues2;
+//    mDebug() << "二次形式固有ベクトル===";
+//    for(const auto& vec: evectors2) mDebug() << vec;
+
+	/*
+	これチェックしたいけど現実的にわりと数値誤差乗るので微妙な感じになる。
+	厳密なチェックは無理なのでロバストに対応するしかない
+	assert(rank1 == std::get<0>(sigPrincipal) + std::get<1>(sigPrincipal));
+	assert(rank2 == std::get<0>(sigMatrix) + std::get<1>(sigMatrix));
+	*/
+
+   /* 回転行列は固有ベクトルを行ベクトルとしてPを作成した場合 P    *A* P^-1 が対角行列となる
+	* 同様に    固有ベクトルを列ベクトルとしてPを作成した場合 P^-1 *A* P    が対角行列となる。
+    * (Pは直交行列なので当たり前といえば当たり前)
+
+	* 教科書の定式化では標準化空間への変換は位置ベクトルを列ベクトルで表し、
+	* Pは固有列ベクトルから作成している。つまり変換は以下の式である。
+	*  (x)     (x')   (l)
+	*  (y) = P (y') + (m)
+	*  (z)     (z')   (n)
+    * 標準化空間で生成されたBounding Planeはこの回転行列Pと並進ベクトル(lmn)の逆変換を適用する必要がある。
+	*
+	* 当コードでどう扱うかであるが、定式化は自分でやったところも含めて列ベクトルベースでやっている。
+	* 従って実装もそれに従い、PAP-1が対角行列となるように、対角化行列(=回転行列を決める)
+	* ・アフィン変換の引数となる行列は行ベクトルに対する変換行列であることに留意
+	*/
+	// MatrixのコンストラクタでVectorのarrayを採る場合は行ベクトルからの生成に相当する
+	// 従って転置して、列ベクトルで生成したことと同値にする。
+	// よって rotation.inverse * A * rotation が対角行列
+    auto rotation = (math::Matrix<3>{std::array<math::Vector<3>, 3>{evectors.at(0), evectors.at(1), evectors.at(2)}}).transposed();
+
+	// ここまでは共通化可能。
+//    mDebug() << "実空間→標準化空間への回転行列(列ベクトル用) P ====" << rotation;
+//    mDebug() << "主要部対角化結果 tP*A*P===" << rotation.transposed()*qfPrincipal*rotation;
+	// 数値誤差で失敗する可能性は割とあるのでリリースではチェックしない。
+	//assert(diagonalMatrix.isDiagonal());
+
+
+
+	// 返り値などの保存用データ
+	BoundingBox bb;
+    std::vector<std::vector<std::shared_ptr<geom::Plane>>> boundingPlaneVecs;
+
+
+    /*
+	 *  rotationは実空間の基底列ベクトルを標準化空間の基底列ベクトルへ変換するものなので、
+	 * 点(=位置"列"ベクトル)等は P^-1*cvecを適用するに等しい。
+	 * 従って、標準化空間から実空間へ位置"列"ベクトルを変換する場合は更にその逆の変換Pを適用することになる。
+	 * 当コードではVectorは行ベクトルなので変換はその転置 rvec*tPを適用することになる。
+	 */
+
+    if(rankPrincipal == 3) {
+        // rankPrincipal が 3なら主要部はフルランクで、主要部の逆行列で一次の項を消すように並進変換が求まる。
+        // translationは実空間→標準化空間の並進として定義する。
+        math::Vector<3> translation = math::Vector<3>{0.5*G_, 0.5*H_, 0.5*J_}*qfPrincipal.inverse().transposed();
+//        mDebug() << "実空間→標準化空間への並進ベクトル ====" << translation;
+        // rankPrincipal == 3 なら gqPrincipalはフルランクなのでdet != 0
+        // よってdetは厳密にはチェックしない。固有値のゼロ判定とdetのゼロ判定を首尾一貫して矛盾なく定めるのは意外と難しい。
+        double d = qfMatrix.determinant()/qfPrincipal.determinant();
+        CalcBoundingPlaneVectors_principalRank3(name_, reversed_, rankMatrix, translation, rotation, evalues, d, qtype_, realToNormalMatrix_, params_, boundingPlaneVecs, bb);
+
+    } else if (rankPrincipal == 2) {
+        /*
+         * 主要部のランクが2ならばランク落ちしていて主要部行列の逆行列は存在せず、
+         * 標準化空間での並進移動もrankMatrix依存なので暫定的な平行移動pqrを与える。
+         */
+		double d = K_;
+		// ここは本来列ベクトルにたいしてrotation.transposed()を作用させるところであるが、
+		// pqrは行ベクトルなのでtransposedのtransposedで元に戻ったものが後ろから作用させられる。
+        Vec3 pqr = math::Vector<3>{0.5*G_, 0.5*H_, 0.5*J_}*rotation;
+        CalcBoundingPlaneVectors_principalRank2(name_, reversed_, rankMatrix, pqr, rotation, evalues, d, qtype_, realToNormalMatrix_, params_, boundingPlaneVecs);
+
+
+    } else if (rankPrincipal == 1) {
+        Vec3 pqr = math::Vector<3>{0.5*G_, 0.5*H_, 0.5*J_}*rotation;
+        double d = K_;
+        CalcBoundingPlaneVectors_principalRank1(name_, reversed_, rankMatrix, pqr, rotation, evalues, d, qtype_, realToNormalMatrix_, params_, boundingPlaneVecs);
+
+
+    } else if (rankPrincipal == 0) {
+        auto normal = Vec3{G_, H_, J_};
+        auto d = K_;
+        CalcBoundingPlaneVectors_principalRank0(name_, reversed_, rankMatrix, normal, d, qtype_, realToNormalMatrix_, params_, boundingPlaneVecs);
+
+    }
+	// おわり
+
+	if(boundingPlaneVecs.empty()) {
+        mWarning() << "Surface ===" << this->name() << "Calculation of boundingPlanes() for This type of quadric is not implemented.";
+        return std::vector<std::vector<std::shared_ptr<geom::Plane>>>{};
+	} else {
+		return boundingPlaneVecs;
+    }
+}
+
+
+
+

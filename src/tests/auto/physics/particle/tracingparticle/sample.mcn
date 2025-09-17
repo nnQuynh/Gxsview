@@ -1,0 +1,19 @@
+Sample to confirm testing geometry
+c cell
+1 1 -1.11   -1  -2   10
+2 2 -2.22    1  -2   10
+3 3 -3.33    2  -3   10
+99 0 #1 #2 #3
+
+c surf
+1 S -10 0 0  20
+2 S  10 0 0  20
+3 S  30 0 0  10
+10 PZ -10
+
+c data
+m1 1000 1
+m2 1000 1
+m3 1000 1
+mode p
+SDEF

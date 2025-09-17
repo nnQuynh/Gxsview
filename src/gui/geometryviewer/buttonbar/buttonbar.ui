@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>ButtonBar</class>
+ <widget class="QWidget" name="ButtonBar">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1086</width>
+    <height>638</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <item>
+      <widget class="QToolButton" name="buttonCameraXy">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Set view direction to -Z</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/camera_xy.svg</normaloff>:/icon/svg/camera_xy.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCameraXz">
+       <property name="toolTip">
+        <string>Set view direction to +Y</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/camera_xz.svg</normaloff>:/icon/svg/camera_xz.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>16</width>
+         <height>16</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCameraYx">
+       <property name="toolTip">
+        <string>Set view direction to -Z</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/camera_yx.svg</normaloff>:/icon/svg/camera_yx.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCameraYz">
+       <property name="toolTip">
+        <string>Set view direction to -X</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/camera_yz.svg</normaloff>:/icon/svg/camera_yz.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCameraZx">
+       <property name="toolTip">
+        <string>Set view direction to -Y</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/camera_zx.svg</normaloff>:/icon/svg/camera_zx.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCameraZy">
+       <property name="toolTip">
+        <string>Set view direction to +X</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/camera_zy.svg</normaloff>:/icon/svg/camera_zy.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonRotateHorizontally">
+       <property name="toolTip">
+        <string>Rotate camera by 90 degrees horizontally</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/rotate_horizontally.svg</normaloff>:/icon/svg/rotate_horizontally.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonRotateVertically">
+       <property name="toolTip">
+        <string>Rotate camera by 90 degrees vertically</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/rotate_vertically.svg</normaloff>:/icon/svg/rotate_vertically.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCameraInfo">
+       <property name="toolTip">
+        <string>Show and set camera/light information</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_camera.svg</normaloff>:/icon/svg/button_camera.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Line" name="line4">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Line" name="line3">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonShowGrid">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable/disable grid&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_showgrid.svg</normaloff>:/icon/svg/button_showgrid.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonShowArrows">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable/disable axis arrows&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_showarrows.svg</normaloff>:/icon/svg/button_showarrows.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonEnableCellPicker">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable/disable cell picker by mouse click&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_enablepicker.svg</normaloff>:/icon/svg/button_enablepicker.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="checked">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonEnableLegend">
+       <property name="toolTip">
+        <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Enable/disable material legend&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_enablelegend.svg</normaloff>:/icon/svg/button_enablelegend.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+       <property name="checked">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonMarkers">
+       <property name="toolTip">
+        <string>Set and show markers</string>
+       </property>
+       <property name="text">
+        <string>...</string>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_markers.svg</normaloff>:/icon/svg/button_markers.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonCutCell">
+       <property name="toolTip">
+        <string>Cutting displayed cells</string>
+       </property>
+       <property name="whatsThis">
+        <string/>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_cutcells.svg</normaloff>:/icon/svg/button_cutcells.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Line" name="line_2">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="Line" name="line_3">
+       <property name="orientation">
+        <enum>Qt::Vertical</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonOverlap">
+       <property name="toolTip">
+        <string>Check undefined/double-defined regions</string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_overlap.svg</normaloff>:/icon/svg/button_overlap.svg</iconset>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="buttonEnableAutoStateSave">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="toolTip">
+        <string>Enable/disable state auto-save </string>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+       <property name="icon">
+        <iconset resource="../../resources/icon/icons.qrc">
+         <normaloff>:/icon/svg/button_enableautosave.svg</normaloff>:/icon/svg/button_enableautosave.svg</iconset>
+       </property>
+       <property name="checkable">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer_3">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../../resources/icon/icons.qrc"/>
+ </resources>
+ <connections>
+  <connection>
+   <sender>buttonCameraXy</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>setCameraXy()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>24</x>
+     <y>313</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>7</x>
+     <y>346</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCameraXz</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>setCameraXz()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>55</x>
+     <y>320</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>7</x>
+     <y>383</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCameraYx</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>setCameraYx()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>86</x>
+     <y>326</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>5</x>
+     <y>423</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCameraYz</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>setCameraYz()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>116</x>
+     <y>319</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>4</x>
+     <y>459</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCameraZx</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>setCameraZx()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>147</x>
+     <y>328</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>2</x>
+     <y>492</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCameraZy</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>setCameraZy()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>175</x>
+     <y>313</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>4</x>
+     <y>527</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonRotateHorizontally</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>rotateHorizontally()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>198</x>
+     <y>317</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>6</x>
+     <y>572</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonRotateVertically</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>rotateVertically()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>235</x>
+     <y>324</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>5</x>
+     <y>609</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCameraInfo</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>openCameraDialog()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>264</x>
+     <y>325</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>23</x>
+     <y>634</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonMarkers</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>openMarkerDialog()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>441</x>
+     <y>329</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>622</x>
+     <y>632</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonOverlap</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>checkOverlapCells()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>549</x>
+     <y>329</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>1087</x>
+     <y>469</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>buttonCutCell</sender>
+   <signal>clicked()</signal>
+   <receiver>ButtonBar</receiver>
+   <slot>openCutCellDialog()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>471</x>
+     <y>329</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>377</x>
+     <y>634</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+ <slots>
+  <signal>requestEnableCellPicker(bool)</signal>
+  <signal>signal1()</signal>
+  <slot>setCameraXy()</slot>
+  <slot>setCameraXz()</slot>
+  <slot>setCameraYx()</slot>
+  <slot>setCameraYz()</slot>
+  <slot>setCameraZx()</slot>
+  <slot>setCameraZy()</slot>
+  <slot>rotateHorizontally()</slot>
+  <slot>rotateVertically()</slot>
+  <slot>openCameraDialog()</slot>
+  <slot>showMaterialLegend(bool)</slot>
+  <slot>openOverlapDialog()</slot>
+  <slot>openMarkerDialog()</slot>
+  <slot>checkOverlapCells()</slot>
+  <slot>openCutCellDialog()</slot>
+  <slot>openTrajectoryDialog()</slot>
+ </slots>
+</ui>

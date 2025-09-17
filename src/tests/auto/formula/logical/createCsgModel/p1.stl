@@ -1,0 +1,10 @@
+solid csgjssolid
+    facet normal 0 0 -1
+        outer loop
+            vertex 0 -100000 -100
+            vertex -170711 70710.7 -100
+            vertex 170711 70710.7 -100
+        endloop
+    endfacet
+endsolid
+

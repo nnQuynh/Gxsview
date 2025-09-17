@@ -1,0 +1,64 @@
+"Sample input for detector response calculation using isotropic source"
+c 
+c Include by READ card = READ FILE=  cells.mcn
+c Include by READ card = READ FILE=inner_cells.mcn
+  1  1 -1.0E-1    1 -2  3 -4  5 -6
+  9  5 -0.1     -9
+100  1 -1.0E-1  -11  -7 -999
+101  2 -1.0E-1  -11  +7 -8 -999
+103  3 -1.0E-1  -11  +7  8 -999
+104  3 -1.0E-1  -12
+105  4 -1.0E-1  -13 14
+106  5 -1.0E-1  -14  3 15 
+107  7 -1.0E-1  -14 -3 15 
+108  6 -1.0E-1  -15  3
+109  8 -1.0E-1  -15 #108
+c 
+990  4 -1.0 -999 (-1:2:(-3:4):-5:6) 11 12  8
+991  0      -999 (-1:2:-3:4:-5:6) 11 12 -8 13 9
+c 
+ 999 0       999
+c Include by READ card = READ FILE= comment.mcn
+c comment
+c  only include
+c
+
+c Include by READ card = READ FILE=surface.mcn
+1 1 PX -10
+2 1 PX  20
+3 1 PY -10
+4 1 PY  10
+5 1 PZ -10
+6 1 PZ  10
+7   PX   0
+8   P   1 1 0 100
+9 4 BOX -5 -5 -5  10 0 0  0 20 0 0 0 10 
+c 
+11 2 CZ  20
+12 3 SO  20
+13   SO  50
+14   SO  40
+15   SO  20 
+c 
+999    SO 100
+
+c DATA
+MODE P
+c Include by READ card = READ FILE=transform.mcn
+TR1 50 50 0  1 1 0 -1 1 0   0 0 1
+c TR2  0 85 0  1 0 1  0 1 0  4j
+TR2  0 85 0  1 0 1  0 1 0  -1 0 1
+TR3 -50 -50 0 
+TR4 -60 0 0 1 1 0 -1 1 0   0 0 1
+c Include by READ card = READ FILE=material.mcn
+M1  1000 1.0
+M2  1000 1.0
+M3  1000 1.0
+M4  1000 1.0
+M5  1000 1.0
+M6  1000 1.0
+M7  1000 1.0
+M8  1000 1.0
+SDEF PAR=2 ERG=0.662
+IMP:P 1 12r 0
+

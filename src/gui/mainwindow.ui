@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>736</width>
+    <height>585</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralWidget">
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QSplitter" name="splitter">
+      <property name="lineWidth">
+       <number>0</number>
+      </property>
+      <property name="orientation">
+       <enum>Qt::Vertical</enum>
+      </property>
+      <property name="handleWidth">
+       <number>3</number>
+      </property>
+      <widget class="QWidget" name="layoutWidget">
+       <layout class="QVBoxLayout" name="verticalLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="VerticalTabWidget" name="tabWidget"/>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QPlainTextEdit" name="plainTextEditForLog">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="undoRedoEnabled">
+        <bool>false</bool>
+       </property>
+       <property name="readOnly">
+        <bool>true</bool>
+       </property>
+       <property name="overwriteMode">
+        <bool>false</bool>
+       </property>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menuBar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>736</width>
+     <height>18</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu_File">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="action_Open"/>
+    <addaction name="action_Reload"/>
+    <addaction name="action_Close"/>
+    <addaction name="action_SaveState"/>
+    <addaction name="action_LoadState"/>
+    <addaction name="action_ClearStateFile"/>
+    <addaction name="action_Quit"/>
+   </widget>
+   <widget class="QMenu" name="menu_Appearance">
+    <property name="title">
+     <string>&amp;Appearance</string>
+    </property>
+    <widget class="QMenu" name="menu_Theme">
+     <property name="title">
+      <string>&amp;Theme</string>
+     </property>
+     <addaction name="action_DefaultTheme"/>
+    </widget>
+    <widget class="QMenu" name="menu_Language">
+     <property name="title">
+      <string>&amp;Language</string>
+     </property>
+     <addaction name="action_DefaultLang"/>
+    </widget>
+    <widget class="QMenu" name="menuFont_size">
+     <property name="title">
+      <string>Font size</string>
+     </property>
+     <addaction name="actionFontExpand"/>
+     <addaction name="actionFontShrink"/>
+    </widget>
+    <addaction name="menu_Theme"/>
+    <addaction name="menu_Language"/>
+    <addaction name="menuFont_size"/>
+    <addaction name="actionChange_font"/>
+   </widget>
+   <widget class="QMenu" name="menu_Edit">
+    <property name="title">
+     <string>&amp;Edit</string>
+    </property>
+    <addaction name="action_Save"/>
+    <addaction name="action_ReloadCurrentInput"/>
+    <addaction name="action_Undo"/>
+    <addaction name="action_Redo"/>
+    <addaction name="action_Copy"/>
+    <addaction name="action_Cut"/>
+    <addaction name="action_Paste"/>
+    <addaction name="action_Find"/>
+    <addaction name="action_CommentRegion"/>
+   </widget>
+   <widget class="QMenu" name="menu_Export">
+    <property name="title">
+     <string>E&amp;xport</string>
+    </property>
+    <widget class="QMenu" name="menu_Export3D">
+     <property name="title">
+      <string>&amp;3D graphics</string>
+     </property>
+     <addaction name="action_stl"/>
+     <addaction name="action_vtk"/>
+     <addaction name="action_vtp"/>
+     <addaction name="action_ply"/>
+    </widget>
+    <addaction name="menu_Export3D"/>
+    <addaction name="action_ToRasterGraphics"/>
+    <addaction name="action_ToVectorGraphics"/>
+    <addaction name="action_ToTextData"/>
+   </widget>
+   <widget class="QMenu" name="menu_Help">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="action_Version"/>
+    <addaction name="action_License"/>
+   </widget>
+   <widget class="QMenu" name="menu_Tools">
+    <property name="title">
+     <string>&amp;Tools</string>
+    </property>
+    <addaction name="action_Configuration"/>
+    <addaction name="action_SaveConfigFile"/>
+    <addaction name="action_LoadConfigFile"/>
+   </widget>
+   <addaction name="menu_File"/>
+   <addaction name="menu_Edit"/>
+   <addaction name="menu_Export"/>
+   <addaction name="menu_Appearance"/>
+   <addaction name="menu_Tools"/>
+   <addaction name="menu_Help"/>
+  </widget>
+  <widget class="QStatusBar" name="statusBar"/>
+  <action name="action_Open">
+   <property name="text">
+    <string>&amp;Open</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+O</string>
+   </property>
+  </action>
+  <action name="action_Reload">
+   <property name="text">
+    <string>&amp;Reload</string>
+   </property>
+   <property name="toolTip">
+    <string>Reload current input file</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+R</string>
+   </property>
+  </action>
+  <action name="action_DefaultTheme">
+   <property name="text">
+    <string>&amp;Default</string>
+   </property>
+  </action>
+  <action name="action_DefaultLang">
+   <property name="text">
+    <string>English</string>
+   </property>
+  </action>
+  <action name="actionFontExpand">
+   <property name="text">
+    <string>Expand</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl++</string>
+   </property>
+  </action>
+  <action name="actionFontShrink">
+   <property name="text">
+    <string>Shrink</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+-</string>
+   </property>
+  </action>
+  <action name="action_Undo">
+   <property name="text">
+    <string>Undo              Ctrl+z</string>
+   </property>
+  </action>
+  <action name="action_Redo">
+   <property name="text">
+    <string>Redo              Ctrl+Shift+z</string>
+   </property>
+  </action>
+  <action name="action_Cut">
+   <property name="text">
+    <string>Cut               Ctrl+x</string>
+   </property>
+  </action>
+  <action name="action_Copy">
+   <property name="text">
+    <string>Copy              Ctrl+c</string>
+   </property>
+  </action>
+  <action name="action_Find">
+   <property name="text">
+    <string>Find              Ctrl+f</string>
+   </property>
+  </action>
+  <action name="action_Version">
+   <property name="text">
+    <string>&amp;Version</string>
+   </property>
+  </action>
+  <action name="action_License">
+   <property name="text">
+    <string>&amp;License</string>
+   </property>
+  </action>
+  <action name="action_vtk">
+   <property name="text">
+    <string>vtk</string>
+   </property>
+  </action>
+  <action name="action_vtp">
+   <property name="text">
+    <string>vtp</string>
+   </property>
+  </action>
+  <action name="action_ply">
+   <property name="text">
+    <string>ply</string>
+   </property>
+  </action>
+  <action name="action_stl">
+   <property name="text">
+    <string>stl</string>
+   </property>
+  </action>
+  <action name="action_Paste">
+   <property name="text">
+    <string>Paste             Ctrl+v</string>
+   </property>
+  </action>
+  <action name="action_Save">
+   <property name="text">
+    <string>Save              Ctrl+s</string>
+   </property>
+  </action>
+  <action name="action_ReloadCurrentInput">
+   <property name="text">
+    <string>Reload            Ctrl+r</string>
+   </property>
+  </action>
+  <action name="action_ToVectorGraphics">
+   <property name="text">
+    <string>2D &amp;vector graphics</string>
+   </property>
+  </action>
+  <action name="action_ToRasterGraphics">
+   <property name="text">
+    <string>2D &amp;raster graphics</string>
+   </property>
+  </action>
+  <action name="action_ToTextData">
+   <property name="text">
+    <string>&amp;text data</string>
+   </property>
+  </action>
+  <action name="action_Configuration">
+   <property name="text">
+    <string> &amp;Configuration</string>
+   </property>
+  </action>
+  <action name="action_SaveConfigFile">
+   <property name="text">
+    <string>Save config file</string>
+   </property>
+  </action>
+  <action name="action_LoadConfigFile">
+   <property name="text">
+    <string>Load config file</string>
+   </property>
+  </action>
+  <action name="action_CommentRegion">
+   <property name="text">
+    <string>Comment/Uncomment Ctrl+/</string>
+   </property>
+  </action>
+  <action name="action_Quit">
+   <property name="text">
+    <string>&amp;Quit</string>
+   </property>
+  </action>
+  <action name="action_SaveState">
+   <property name="text">
+    <string>&amp;Save state</string>
+   </property>
+  </action>
+  <action name="action_LoadState">
+   <property name="text">
+    <string>&amp;Load state</string>
+   </property>
+  </action>
+  <action name="actionChange_font">
+   <property name="text">
+    <string>Change &amp;font</string>
+   </property>
+  </action>
+  <action name="action_ClearStateFile">
+   <property name="text">
+    <string>&amp;Clear state file</string>
+   </property>
+  </action>
+  <action name="action_Close">
+   <property name="text">
+    <string>&amp;Close</string>
+   </property>
+  </action>
+ </widget>
+ <layoutdefault spacing="6" margin="11"/>
+ <customwidgets>
+  <customwidget>
+   <class>VerticalTabWidget</class>
+   <extends>QTabWidget</extends>
+   <header>verticaltabwidget.hpp</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
+ <resources/>
+ <connections/>
+ <slots>
+  <slot>hideLog(bool)</slot>
+ </slots>
+</ui>

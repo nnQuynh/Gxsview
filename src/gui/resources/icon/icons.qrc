@@ -1,0 +1,28 @@
+<RCC>
+    <qresource prefix="/icon">
+        <file>svg/2d.svg</file>
+        <file>svg/3d.svg</file>
+        <file>svg/button_camera.svg</file>
+        <file>svg/button_cutcells.svg</file>
+        <file>svg/button_enableautosave.svg</file>
+        <file>svg/button_enablelegend.svg</file>
+        <file>svg/button_enablepicker.svg</file>
+        <file>svg/button_markers.svg</file>
+        <file>svg/button_overlap.svg</file>
+        <file>svg/button_showarrows.svg</file>
+        <file>svg/button_showgrid.svg</file>
+        <file>svg/button_trajectories.svg</file>
+        <file>svg/camera_xy.svg</file>
+        <file>svg/camera_xz.svg</file>
+        <file>svg/camera_yx.svg</file>
+        <file>svg/camera_yz.svg</file>
+        <file>svg/camera_zx.svg</file>
+        <file>svg/camera_zy.svg</file>
+        <file>svg/clear_state.svg</file>
+        <file>svg/input.svg</file>
+        <file>svg/rotate_horizontally.svg</file>
+        <file>svg/rotate_vertically.svg</file>
+        <file>svg/xs.svg</file>
+        <file>svg/button_record.svg</file>
+    </qresource>
+</RCC>

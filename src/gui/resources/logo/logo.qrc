@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/logo">
+        <file>phig3d_logo.svg</file>
+        <file>phig3d_logo.png</file>
+        <file>phig3d_logo.icns</file>
+        <file>phig3d_logo.ico</file>
+        <file>gxsview_logo.svg</file>
+        <file>gxsview_logo.icns</file>
+        <file>gxsview_logo.ico</file>
+        <file>gxsview_logo.png</file>
+    </qresource>
+</RCC>
